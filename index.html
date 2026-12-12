@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hungry Hunter</title>
+<meta name="claude:search" content="One-page website for Hungry Hunter, a snack eatery presented by SquadVerse. Filterable menu of biryani, quick bites (fries, sandwiches, maggi) and ice cream scoops with prices, plus contact details. Dark teal and turmeric colour scheme.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F5F7F6;--surface:#FFFFFF;--ink:#14282A;--muted:#52666A;--brand:#0F4C4A;--accent:#E3A008;--on-brand:#F5F7F6;--line:#D5DEDC;
+color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0C1819;--surface:#132628;--ink:#EAF1F0;--muted:#9DB2B0;--brand:#0A3533;--accent:#F2B53A;--on-brand:#EAF1F0;--line:#244042;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0C1819;--surface:#132628;--ink:#EAF1F0;--muted:#9DB2B0;--brand:#0A3533;--accent:#F2B53A;--on-brand:#EAF1F0;--line:#244042;color-scheme:dark}
+html{scroll-padding-top:calc(64px + env(safe-area-inset-top,0px));scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 "DM Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.1;margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+nav strong{font-family:"Bricolage Grotesque",sans-serif;font-size:1.2rem}
+nav a{text-decoration:none;margin-left:18px;font-weight:500}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{width:44px;height:44px;flex:none}
+.logo.big{width:clamp(56px,14vw,96px);height:clamp(56px,14vw,96px);display:block}
+.lockup{display:flex;align-items:center;gap:clamp(10px,3vw,20px);margin-top:36px}
+.squadrow{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+@media (max-width:480px){nav strong{font-size:.95rem}}
+.hero .lockup h1{margin:0;max-width:none;font-size:clamp(1.9rem,7vw,4.2rem);white-space:nowrap}
+.socs{display:flex;gap:16px}
+.soc{width:52px;height:52px;display:block;border-radius:14px;transition:transform .15s}
+.soc svg{width:100%;height:100%;display:block}
+.soc:hover{transform:translateY(-2px)}
+.prog{position:fixed;top:0;left:0;height:4px;width:100%;background:var(--accent);transform:scaleX(0);transform-origin:0 50%;z-index:30}
+.bar{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:10px 20px;padding-top:calc(10px + env(safe-area-inset-top,0px));background:color-mix(in srgb,var(--brand) 88%,transparent);color:var(--on-brand);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transform:translateY(-110%);transition:transform .35s ease}
+.bar.show{transform:none}
+.bar .brand{font:800 1.05rem 'Bricolage Grotesque',sans-serif}
+.bar .logo{width:34px;height:34px}
+.bar a{color:inherit;text-decoration:none;margin-left:16px;font-weight:500}
+.hero{position:relative;overflow:hidden}
+.hero .wrap{position:relative;z-index:1}
+.blob{position:absolute;border-radius:50%;background:var(--accent);opacity:.18;transform:translateY(calc(var(--sy,0)*var(--k)*1px));animation:float 6s ease-in-out infinite}
+.b1{width:260px;height:260px;right:-60px;top:40px;--k:-.25}
+.b2{width:140px;height:140px;right:22%;bottom:-30px;--k:-.45;opacity:.28;animation-delay:-2s}
+.b3{width:90px;height:90px;left:6%;bottom:90px;--k:-.15;background:#D9432F;opacity:.35;animation-delay:-4s}
+@keyframes float{50%{translate:0 -14px}}
+.hero .logo.big,.hero h1{transform:translateY(calc(var(--sy,0)*.12px))}
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.js .rv.in{opacity:1;transform:none}
+h2::after{content:'';display:block;height:5px;width:56px;border-radius:3px;background:var(--accent);margin-top:10px;transition:width .8s .2s ease}
+.js h2::after{width:0}
+.js h2.in::after{width:56px}
+.js .hop g{opacity:0;transform-box:fill-box;transform-origin:50% 100%}
+.js .hop.in g{animation:hop .7s cubic-bezier(.3,1.6,.5,1) forwards}
+.js .hop.in g:nth-child(2){animation-delay:.12s}
+.js .hop.in g:nth-child(3){animation-delay:.24s}
+.js .hop.in g:nth-child(4){animation-delay:.36s}
+@keyframes hop{from{opacity:0;transform:translateY(24px) scale(.7)}to{opacity:1;transform:none}}
+.dish .ic{transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+.dish:hover .ic{transform:rotate(-8deg) scale(1.12)}
+.tabs button{transition:transform .2s,background .2s}
+.tabs button:hover{transform:translateY(-2px)}
+.btn{transition:transform .2s}
+.btn:hover{transform:scale(1.06)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .rv,.js .hop g{opacity:1!important;transform:none!important;animation:none!important;transition:none!important}.blob{animation:none}.hero .logo.big,.hero h1,.blob{transform:none}h2::after{transition:none}}
+.hero{background:var(--brand);color:var(--on-brand);padding-bottom:72px}
+.hero h1{font-size:clamp(2.6rem,9vw,5.5rem);font-weight:800;max-width:11ch;margin-top:20px}
+.hero p{max-width:46ch;font-size:1.15rem;margin:20px 0 28px;opacity:.92}
+.btn{display:inline-block;background:var(--accent);color:#1A1405;padding:14px 26px;border-radius:999px;font-weight:500;text-decoration:none}
+section{padding:64px 0}
+h2{font-size:clamp(1.8rem,5vw,2.6rem);font-weight:800;margin-bottom:24px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.tabs button{font:inherit;font-weight:500;padding:9px 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.tabs button[aria-pressed="true"]{background:var(--brand);color:var(--on-brand);border-color:var(--brand)}
+.dish{display:flex;align-items:center;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.ic{width:64px;height:64px;flex:none}
+.ic svg{width:100%;height:100%}
+.tx{flex:1}
+.dish h3{font-size:1.2rem;font-weight:500}
+.dish p{margin:4px 0 0;color:var(--muted);font-size:.95rem}
+.price{font-weight:500;white-space:nowrap;text-align:right}
+.by{margin-top:14px;font-weight:500;color:var(--accent);font-size:1.1rem}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:32px}
+.info h3{font-size:1.2rem;margin-bottom:8px}
+.info p{margin:0;color:var(--muted)}
+footer{background:var(--brand);color:var(--on-brand);text-align:center;padding:28px 20px}
+</style>
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="hh" viewBox="0 0 80 80"><rect x="3" y="3" width="74" height="74" rx="18" fill="#D9432F"/><g transform="translate(0 -7)"><path d="M26 42a14 14 0 0 1 28 0z" fill="#fff"/><circle cx="40" cy="26" r="2.5" fill="#fff"/><rect x="22" y="42" width="36" height="3" rx="1.5" fill="#fff"/><path d="M10.5 35h7L14 44z" fill="#FFD166"/><circle cx="14" cy="32" r="4.5" fill="#FFB3C1"/><rect x="62" y="34" width="8" height="10" rx="1.5" fill="#fff"/><path d="M67 34l2-6" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><g fill="#FFD166"><rect x="10" y="45" width="60" height="5" rx="2"/><rect x="16" y="50" width="5" height="22"/><rect x="30" y="50" width="5" height="22"/><rect x="16" y="59" width="19" height="4"/><rect x="45" y="50" width="5" height="22"/><rect x="59" y="50" width="5" height="22"/><rect x="45" y="59" width="19" height="4"/></g></g></symbol><symbol id="plate" viewBox="0 0 48 48"><circle cx="24" cy="24" r="14" fill="#fff"/><circle cx="24" cy="24" r="9" fill="none" stroke="#E3A008" stroke-width="2"/><g fill="#fff" stroke="#fff" stroke-width="2" stroke-linecap="round"><ellipse cx="6" cy="14" rx="3" ry="5"/><path d="M6 19v21" fill="none"/><ellipse cx="42" cy="14" rx="3" ry="5"/><path d="M42 19v21" fill="none"/></g></symbol></svg>
+<div class="prog" id="prog"></div>
+<div class="bar" id="bar"><strong class="brand"><svg class="logo" aria-hidden="true"><use href="#hh"/></svg>Hungry Hunter</strong><div><a href="#menu">Menu</a><a href="#visit">Visit</a></div></div>
+<header class="hero">
+  <i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i>
+  <div class="wrap">
+    <nav><strong class="brand"><svg class="logo" aria-hidden="true"><use href="#plate"/></svg>Welcome to our VERSE</strong><div><a href="#menu">Menu</a><a href="#visit">Visit</a></div></nav>
+    <div class="lockup"><svg class="logo big" role="img" aria-label="Hungry Hunter logo"><use href="#hh"/></svg>
+    <h1>Hungry Hunter</h1></div>
+    <div class="by">Presented by SquadVerse</div>
+    <p>Biryani, quick bites and ice cream scoops.</p>
+    <a class="btn" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=squadversedotin@gmail.com&amp;su=Enquiry%20for%20Hungry%20Hunter" target="_blank" rel="noopener">Contact us</a>
+  </div>
+</header>
+
+<main>
+<section id="about" style="background:var(--surface)"><div class="wrap">
+  <h2>Our squad</h2>
+  <div class="squadrow">
+  <svg class="hop" viewBox="0 0 160 48" width="200" role="img" aria-label="A group of four friends" style="display:block;flex:none"><g fill="#D9432F"><circle cx="20" cy="16" r="9"/><path d="M4 48a16 16 0 0 1 32 0z"/></g><g fill="#E3A008"><circle cx="60" cy="16" r="9"/><path d="M44 48a16 16 0 0 1 32 0z"/></g><g fill="#2F8F8B"><circle cx="100" cy="16" r="9"/><path d="M84 48a16 16 0 0 1 32 0z"/></g><g fill="#7C5CBF"><circle cx="140" cy="16" r="9"/><path d="M124 48a16 16 0 0 1 32 0z"/></g></svg>
+  <p style="max-width:56ch;margin:0;color:var(--muted)">A squad of friends running a small food business together, for happy customers and satisfied appetites.</p>
+  </div>
+</div></section>
+
+<section id="menu"><div class="wrap">
+  <h2>Menu</h2>
+  <div class="tabs" id="tabs"></div>
+  <div id="list"></div>
+</div></section>
+
+<section id="visit" style="background:var(--surface)"><div class="wrap">
+  <h2>Visit us</h2>
+  <div class="info">
+    <div><h3>Address</h3><p>Coming soon</p></div>
+    <div><h3>Contact</h3><p>squadversedotin@gmail.com</p><p style="margin-top:14px"><a class="btn" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=squadversedotin@gmail.com&amp;su=Enquiry%20for%20Hungry%20Hunter" target="_blank" rel="noopener">Contact us</a></p></div>
+  </div>
+</div></section>
+<section id="support"><div class="wrap">
+  <h2>Support us</h2>
+  <p style="color:var(--muted);margin:0 0 20px">Follow SquadVerse for videos and updates.</p>
+  <div class="socs">
+    <a class="soc" href="https://www.youtube.com/@Squadversedotin/videos" target="_blank" rel="noopener" aria-label="SquadVerse on YouTube" title="YouTube"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#FF0000"/><path d="M20 16.5v15l13-7.5z" fill="#fff"/></svg></a>
+    <a class="soc" href="https://www.instagram.com/squad_verse.in/" target="_blank" rel="noopener" aria-label="SquadVerse on Instagram" title="Instagram"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="ig" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#F9A03F"/><stop offset=".5" stop-color="#E1306C"/><stop offset="1" stop-color="#833AB4"/></linearGradient></defs><rect width="48" height="48" rx="12" fill="url(#ig)"/><rect x="12" y="12" width="24" height="24" rx="7" fill="none" stroke="#fff" stroke-width="3"/><circle cx="24" cy="24" r="5.5" fill="none" stroke="#fff" stroke-width="3"/><circle cx="31" cy="17" r="1.8" fill="#fff"/></svg></a>
+  </div>
+</div></section>
+</main>
+
+<footer>&copy; 2026 Hungry Hunter, presented by SquadVerse</footer>
+
+<script>
+function cone(c){return "<svg viewBox='0 0 64 64'><path d='M20 30h24L32 58z' fill='#D9A55B'/><circle cx='32' cy='22' r='14' fill='"+c+"'/></svg>"}
+var art={
+biryani:"<svg viewBox='0 0 64 64'><path d='M6 32h52a26 22 0 0 1-52 0z' fill='#2F8F8B'/><path d='M12 32c0-12 40-12 40 0z' fill='#E3A008'/><circle cx='26' cy='24' r='3' fill='#B45309'/><circle cx='38' cy='22' r='3' fill='#B45309'/><circle cx='32' cy='27' r='2.5' fill='#8A3B0B'/></svg>",
+fries:"<svg viewBox='0 0 64 64'><g fill='#F4C430'><rect x='18' y='10' width='6' height='22' rx='2'/><rect x='26' y='6' width='6' height='26' rx='2'/><rect x='34' y='12' width='6' height='20' rx='2'/><rect x='42' y='8' width='6' height='24' rx='2'/></g><path d='M14 30h36l-4 28H18z' fill='#D64545'/></svg>",
+sandwich:"<svg viewBox='0 0 64 64'><path d='M8 28a24 14 0 0 1 48 0z' fill='#D9A55B'/><rect x='6' y='30' width='52' height='6' rx='3' fill='#5FAE4B'/><rect x='8' y='36' width='48' height='6' rx='3' fill='#E0674F'/><rect x='8' y='43' width='48' height='10' rx='5' fill='#D9A55B'/></svg>",
+maggi:"<svg viewBox='0 0 64 64'><path d='M12 34q5-14 10 0t10 0 10 0 10 0' fill='none' stroke='#F4C430' stroke-width='4' stroke-linecap='round'/><path d='M6 34h52a26 20 0 0 1-52 0z' fill='#D64545'/></svg>",
+mojito:"<svg viewBox='0 0 64 64'><path d='M34 4l-4 32' stroke='#D9432F' stroke-width='3' stroke-linecap='round'/><path d='M18 14h28l-4 42H22z' fill='#BDF0D5'/><rect x='24' y='30' width='8' height='8' rx='2' fill='#fff' opacity='.75'/><rect x='33' y='40' width='8' height='8' rx='2' fill='#fff' opacity='.75'/><circle cx='43' cy='15' r='7' fill='#8BC34A'/><circle cx='43' cy='15' r='4.5' fill='#D7F0A5'/><ellipse cx='24' cy='11' rx='4' ry='7' transform='rotate(-30 24 11)' fill='#2E9E5B'/></svg>",
+soda:"<svg viewBox='0 0 64 64'><rect x='20' y='10' width='24' height='46' rx='5' fill='#D9432F'/><rect x='20' y='28' width='24' height='12' fill='#fff'/><rect x='24' y='6' width='16' height='6' rx='2' fill='#B8C0C4'/><circle cx='50' cy='20' r='2' fill='#9ADBE8'/><circle cx='54' cy='30' r='3' fill='#9ADBE8'/><circle cx='12' cy='24' r='2.5' fill='#9ADBE8'/></svg>"
+};
+var items=[
+{c:"Biryani",n:"Biryani",d:"Fragrant spiced rice, served in single or full portions.",p:"Single &#8377;111<br>Full &#8377;199",a:art.biryani},
+{c:"Quick Bites",n:"French Fries",d:"Golden, crispy fries, plain salted or tossed in peri peri masala.",p:"Salted &#8377;49<br>Peri peri &#8377;59",a:art.fries},
+{c:"Quick Bites",n:"Sandwich",d:"Toasted sandwich with a veg, egg or chicken filling.",p:"Veg &#8377;49<br>Egg &#8377;59<br>Chicken &#8377;69",a:art.sandwich},
+{c:"Quick Bites",n:"Maggi",d:"Hot, spicy masala noodles made with veg or egg.",p:"Veg &#8377;49<br>Egg &#8377;59",a:art.maggi},
+{c:"Ice Cream",n:"Vanilla",d:"Smooth, creamy and a timeless favourite.",p:"&#8377;69",a:cone("#F6E7B4")},
+{c:"Ice Cream",n:"Chocolate",d:"Rich and chocolatey, perfect for a sweet craving.",p:"&#8377;69",a:cone("#6B3E26")},
+{c:"Ice Cream",n:"Butterscotch",d:"Sweet, buttery and caramel-rich.",p:"&#8377;69",a:cone("#E29A2B")},
+{c:"Drinks",n:"Mojito",d:"Cool, minty and refreshing.",p:"&#8377;69",a:art.mojito},
+{c:"Drinks",n:"Soft Drinks",d:"Chilled fizzy drinks to go with your meal.",p:"&#8377;69",a:art.soda}
+];
+var cats=["All"].concat(items.map(function(i){return i.c}).filter(function(v,i,a){return a.indexOf(v)===i}));
+var tabs=document.getElementById("tabs"),list=document.getElementById("list");
+function show(cat){
+  Array.prototype.forEach.call(tabs.children,function(b){b.setAttribute("aria-pressed",b.textContent===cat)});
+  list.innerHTML=items.filter(function(i){return cat==="All"||i.c===cat}).map(function(i){
+    return '<div class="dish"><div class="ic" aria-hidden="true">'+i.a+'</div><div class="tx"><h3>'+i.n+'</h3><p>'+i.d+'</p></div><span class="price">'+i.p+'</span></div>';
+  }).join("");
+  Array.prototype.forEach.call(list.children,function(d,n){d.classList.add("rv");d.style.setProperty("--d",(n*.08)+"s");watch(d)});
+}
+cats.forEach(function(c){var b=document.createElement("button");b.textContent=c;b.onclick=function(){show(c)};tabs.appendChild(b)});
+var io="IntersectionObserver" in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.15}):null;
+function watch(el){if(io)io.observe(el);else el.classList.add("in")}
+var root=document.documentElement,bar=document.getElementById("bar"),prog=document.getElementById("prog"),hero=document.querySelector(".hero"),tick=false;
+function onScroll(){var y=window.scrollY||0,h=root.scrollHeight-window.innerHeight;root.style.setProperty("--sy",y);prog.style.transform="scaleX("+(h>0?Math.min(y/h,1):0)+")";bar.classList.toggle("show",y>hero.offsetHeight-120);tick=false}
+window.addEventListener("scroll",function(){if(!tick){tick=true;requestAnimationFrame(onScroll)}},{passive:true});
+onScroll();
+document.querySelectorAll("h2,.info>div,.socs a,#about p,.tabs").forEach(function(el){el.classList.add("rv");var p=el.parentNode;if(p.classList.contains("socs")||p.classList.contains("info"))el.style.setProperty("--d",(Array.prototype.indexOf.call(p.children,el)*.12)+"s");watch(el)});
+watch(document.querySelector(".hop"));
+show("All");
+</script>
+</body>
+</html>
