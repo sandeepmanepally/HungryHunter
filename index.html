@@ -54,6 +54,38 @@ body.lock{overflow:hidden}
 .ni{width:100%;font:inherit;padding:12px 16px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
 .ni.err{border-color:#D9432F}
 .nm-err{color:#D9432F;font-size:.9rem;min-height:1.3em;margin:6px 0 10px}
+.hero{position:sticky;top:0;min-height:100vh;min-height:100svh}
+.hero .wrap{display:flex;flex-direction:column;min-height:calc(100svh - 72px)}
+.hero .lockup{margin-top:auto}
+.hero .wrap>p{margin-bottom:auto}
+nav .brand{white-space:nowrap;position:relative;z-index:6;transform-origin:0 0}
+.js .hero .soon,.js .hero .wrap>p,.js .hero nav>div{opacity:var(--c,0)}
+.mini{width:28px;height:28px;display:inline-block;margin-left:10px;vertical-align:middle}
+.mini svg{width:100%;height:100%;display:block;border-radius:8px}
+@media (max-width:560px){.nl2 a:not(.mini){display:none}}
+#about p{filter:opacity(var(--to,1))}
+.sk{stroke:var(--ink);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.hd{fill:var(--surface)}
+html,body{-webkit-tap-highlight-color:transparent}
+body{overflow-x:clip}
+button,.btn,.soc,.mini{touch-action:manipulation}
+#squad{width:clamp(130px,38vw,180px);height:auto}
+.squadrow{flex-wrap:nowrap;gap:16px}
+.squadrow p{flex:1 1 0;min-width:0;font-size:.95rem;line-height:1.5}
+body.hascart{padding-bottom:88px}
+.mh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+.mh h3{margin:0}
+.clr{font:inherit;font-size:.95rem;font-weight:500;color:#D9432F;background:none;border:1.5px solid currentColor;border-radius:999px;padding:6px 14px;cursor:pointer}
+.mb{max-height:86vh;max-height:86dvh}
+.tabs::-webkit-scrollbar{display:none}
+@media (max-width:560px){.qc button{min-width:40px;height:40px}.qc{min-width:110px}.mini{width:34px;height:34px}.dish{gap:12px;padding:14px 0}.ic{width:56px;height:56px}section{padding:48px 0}.tabs{flex-wrap:nowrap;overflow-x:auto;margin-right:-20px;padding-right:20px;scrollbar-width:none}.tabs button{flex:none}.mrow button{flex:1}}
+.hero .lockup,.hero .by{align-self:flex-start;width:fit-content;transform-origin:0 0}
+.fd{position:absolute;z-index:0;opacity:.2;animation:float 6s ease-in-out infinite;pointer-events:none}
+.f1{width:240px;right:-40px;top:70px;rotate:14deg;transform:translateY(calc(var(--sy,0)*-.25px))}
+.f2{width:130px;left:3%;bottom:14%;rotate:-10deg;animation-delay:-2s;transform:translateY(calc(var(--sy,0)*-.15px))}
+.f3{width:110px;right:20%;bottom:6%;rotate:-14deg;animation-delay:-4s;transform:translateY(calc(var(--sy,0)*-.4px))}
+.f4{width:110px;left:-10px;top:34%;rotate:8deg;animation-delay:-1s;transform:translateY(calc(var(--sy,0)*-.2px))}
+@media (prefers-reduced-motion:reduce){.fd{animation:none;transform:none}}
 .soon{margin-top:20px;font:800 clamp(2.2rem,9vw,4.5rem)/1 'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--accent)}
 @media (max-width:480px){nav strong{font-size:.95rem}}
 .hero .lockup h1{margin:0;max-width:none;font-size:clamp(1.9rem,7vw,4.2rem);white-space:nowrap}
@@ -67,14 +99,14 @@ body.lock{overflow:hidden}
 .bar .brand{font:800 1.05rem 'Bricolage Grotesque',sans-serif}
 .bar .logo{width:34px;height:34px}
 .bar a{color:inherit;text-decoration:none;margin-left:16px;font-weight:500}
-.hero{position:relative;overflow:hidden}
+.hero{position:sticky;top:0;overflow:hidden}
 .hero .wrap{position:relative;z-index:1}
 .blob{position:absolute;border-radius:50%;background:var(--accent);opacity:.18;transform:translateY(calc(var(--sy,0)*var(--k)*1px));animation:float 6s ease-in-out infinite}
 .b1{width:260px;height:260px;right:-60px;top:40px;--k:-.25}
 .b2{width:140px;height:140px;right:22%;bottom:-30px;--k:-.45;opacity:.28;animation-delay:-2s}
 .b3{width:90px;height:90px;left:6%;bottom:90px;--k:-.15;background:#D9432F;opacity:.35;animation-delay:-4s}
 @keyframes float{50%{translate:0 -14px}}
-.hero .logo.big,.hero h1{transform:translateY(calc(var(--sy,0)*.12px))}
+
 .js .rv{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
 .js .rv.in{opacity:1;transform:none}
 h2::after{content:'';display:block;height:5px;width:56px;border-radius:3px;background:var(--accent);margin-top:10px;transition:width .8s .2s ease}
@@ -121,23 +153,28 @@ footer{background:var(--brand);color:var(--on-brand);text-align:center;padding:2
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="hh" viewBox="0 0 80 80"><rect x="3" y="3" width="74" height="74" rx="18" fill="#D9432F"/><g transform="translate(0 -7)"><path d="M26 42a14 14 0 0 1 28 0z" fill="#fff"/><circle cx="40" cy="26" r="2.5" fill="#fff"/><rect x="22" y="42" width="36" height="3" rx="1.5" fill="#fff"/><path d="M10.5 35h7L14 44z" fill="#FFD166"/><circle cx="14" cy="32" r="4.5" fill="#FFB3C1"/><rect x="62" y="34" width="8" height="10" rx="1.5" fill="#fff"/><path d="M67 34l2-6" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><g fill="#FFD166"><rect x="10" y="45" width="60" height="5" rx="2"/><rect x="16" y="50" width="5" height="22"/><rect x="30" y="50" width="5" height="22"/><rect x="16" y="59" width="19" height="4"/><rect x="45" y="50" width="5" height="22"/><rect x="59" y="50" width="5" height="22"/><rect x="45" y="59" width="19" height="4"/></g></g></symbol><symbol id="plate" viewBox="0 0 48 48"><circle cx="24" cy="24" r="14" fill="#fff"/><circle cx="24" cy="24" r="9" fill="none" stroke="#E3A008" stroke-width="2"/><g fill="#fff" stroke="#fff" stroke-width="2" stroke-linecap="round"><ellipse cx="6" cy="14" rx="3" ry="5"/><path d="M6 19v21" fill="none"/><ellipse cx="42" cy="14" rx="3" ry="5"/><path d="M42 19v21" fill="none"/></g></symbol></svg>
 <div class="prog" id="prog"></div>
 <div class="bar" id="bar"><strong class="brand"><svg class="logo" aria-hidden="true"><use href="#hh"/></svg>Hungry Hunter</strong><div><a href="#menu">Menu</a><a href="#visit">Visit</a></div></div>
+<div class="pin" id="pin">
 <header class="hero">
-  <i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i>
+  <svg class='fd f1' viewBox='0 0 120 120' aria-hidden='true'><path d='M8 14Q60 -6 112 14L60 112z' fill='#E3A008'/><path d='M8 14Q60 -6 112 14' fill='none' stroke='#C77A12' stroke-width='10' stroke-linecap='round'/><circle cx='45' cy='40' r='8' fill='#D9432F'/><circle cx='76' cy='46' r='8' fill='#D9432F'/><circle cx='58' cy='74' r='7' fill='#D9432F'/></svg>
+  <svg class='fd f2' viewBox='0 0 100 100' aria-hidden='true'><circle cx='50' cy='50' r='28' fill='none' stroke='#F2B8C6' stroke-width='24'/><g fill='#fff'><rect x='26' y='30' width='8' height='3' rx='1.5' transform='rotate(-30 30 31)'/><rect x='62' y='24' width='8' height='3' rx='1.5' transform='rotate(25 66 25)'/><rect x='70' y='58' width='8' height='3' rx='1.5' transform='rotate(-50 74 59)'/><rect x='22' y='62' width='8' height='3' rx='1.5' transform='rotate(40 26 63)'/></g></svg>
+  <svg class='fd f3' viewBox='0 0 100 120' aria-hidden='true'><path d='M28 60h44L50 116z' fill='#D9A55B'/><circle cx='50' cy='40' r='26' fill='#FFB3C1'/></svg>
+  <svg class='fd f4' viewBox='0 0 100 100' aria-hidden='true'><g fill='#F4C430'><rect x='22' y='8' width='11' height='44' rx='3'/><rect x='38' y='2' width='11' height='50' rx='3'/><rect x='54' y='10' width='11' height='42' rx='3'/><rect x='70' y='4' width='11' height='48' rx='3'/></g><path d='M14 48h72l-8 48H22z' fill='#D64545'/></svg>
   <div class="wrap">
     <div class="soon">Coming soon</div>
-    <nav><strong class="brand"><svg class="logo" aria-hidden="true"><use href="#plate"/></svg>Welcome to our VERSE</strong><div><a href="#menu">Menu</a><a href="#visit">Visit</a></div></nav>
+    <nav><strong class="brand">Welcome to our VERSE<svg class="logo" aria-hidden="true"><use href="#plate"/></svg></strong><div class="nl2"><a href="#menu">Menu</a><a href="#visit">Visit</a><a class="mini" href="https://www.youtube.com/@Squadversedotin/videos" target="_blank" rel="noopener" aria-label="SquadVerse on YouTube" title="YouTube"><svg viewBox='0 0 48 48' aria-hidden='true'><rect width='48' height='48' rx='12' fill='#FF0000'/><path d='M20 16.5v15l13-7.5z' fill='#fff'/></svg></a><a class="mini" href="https://www.instagram.com/squad_verse.in/" target="_blank" rel="noopener" aria-label="SquadVerse on Instagram" title="Instagram"><svg viewBox='0 0 48 48' aria-hidden='true'><defs><linearGradient id='ig2' x1='0' y1='1' x2='1' y2='0'><stop offset='0' stop-color='#F9A03F'/><stop offset='.5' stop-color='#E1306C'/><stop offset='1' stop-color='#833AB4'/></linearGradient></defs><rect width='48' height='48' rx='12' fill='url(#ig2)'/><rect x='12' y='12' width='24' height='24' rx='7' fill='none' stroke='#fff' stroke-width='3'/><circle cx='24' cy='24' r='5.5' fill='none' stroke='#fff' stroke-width='3'/><circle cx='31' cy='17' r='1.8' fill='#fff'/></svg></a></div></nav>
     <div class="lockup"><svg class="logo big" role="img" aria-label="Hungry Hunter logo"><use href="#hh"/></svg>
     <h1>Hungry Hunter</h1></div>
     <div class="by">Presented by SquadVerse</div>
     <p>Biryani, quick bites and ice cream scoops.</p>
   </div>
 </header>
+</div>
 
 <main>
 <section id="about" style="background:var(--surface)"><div class="wrap">
   <h2>Our squad</h2>
-  <div class="squadrow">
-  <svg class="hop" viewBox="0 0 160 48" width="200" role="img" aria-label="A group of four friends" style="display:block;flex:none"><g fill="#D9432F"><circle cx="20" cy="16" r="9"/><path d="M4 48a16 16 0 0 1 32 0z"/></g><g fill="#E3A008"><circle cx="60" cy="16" r="9"/><path d="M44 48a16 16 0 0 1 32 0z"/></g><g fill="#2F8F8B"><circle cx="100" cy="16" r="9"/><path d="M84 48a16 16 0 0 1 32 0z"/></g><g fill="#7C5CBF"><circle cx="140" cy="16" r="9"/><path d="M124 48a16 16 0 0 1 32 0z"/></g></svg>
+  <div class="squadrow" id="squadrow">
+  <svg id='squad' viewBox='0 0 260 140' width='220' role='img' aria-label='Four friends holding hands, drawn as doodles' style='display:block;flex:none;transform-origin:0 0;color:var(--ink)'><path class='sk' d='M34 88V130h-7M46 88V130h7'/><path class='sk' d='M94 88V130h-7M106 88V130h7'/><path class='sk' d='M154 88V130h-7M166 88V130h7'/><path class='sk' d='M214 88V130h-7M226 88V130h7'/><path class='sk' d='M50 54L70 80'/><path class='sk' d='M90 54L70 80'/><circle class='sk' cx='70' cy='80' r='2.6'/><path class='sk' d='M110 54L130 80'/><path class='sk' d='M150 54L130 80'/><circle class='sk' cx='130' cy='80' r='2.6'/><path class='sk' d='M170 54L190 80'/><path class='sk' d='M210 54L190 80'/><circle class='sk' cx='190' cy='80' r='2.6'/><path class='sk' d='M30 54L10 76'/><circle class='sk' cx='8' cy='77' r='2.6'/><path class='sk' d='M230 54L250 76'/><circle class='sk' cx='252' cy='77' r='2.6'/><path class='sk' style='fill:#F57C1F' d='M30 50Q40 53 50 50L53 88H27z'/><path d='M34 66l8-8M32 76l14-14M34 84l12-12' style='stroke:#fff;stroke-opacity:.55;stroke-width:1.6;stroke-linecap:round;fill:none'/><path class='sk' style='fill:#86B84B' d='M90 50Q100 53 110 50L113 88H87z'/><path d='M94 66l8-8M92 76l14-14M94 84l12-12' style='stroke:#fff;stroke-opacity:.55;stroke-width:1.6;stroke-linecap:round;fill:none'/><path class='sk' style='fill:#2F7FB0' d='M150 50Q160 53 170 50L173 88H147z'/><path d='M154 66l8-8M152 76l14-14M154 84l12-12' style='stroke:#fff;stroke-opacity:.55;stroke-width:1.6;stroke-linecap:round;fill:none'/><path class='sk' style='fill:#1F9A55' d='M210 50Q220 53 230 50L233 88H207z'/><path d='M214 66l8-8M212 76l14-14M214 84l12-12' style='stroke:#fff;stroke-opacity:.55;stroke-width:1.6;stroke-linecap:round;fill:none'/><circle class='sk hd' cx='40' cy='30' r='15'/><path class='sk' d='M32 17l-4-8M37 15l-1-9M43 15l1-9M48 17l4-8M28 21l-7-5M52 21l7-5'/><circle cx='35' cy='28' r='1.5' style='fill:var(--ink)'/><circle cx='45' cy='28' r='1.5' style='fill:var(--ink)'/><path class='sk' d='M34 35Q40 41 46 35'/><circle class='sk hd' cx='100' cy='30' r='15'/><path class='sk' d='M92 16q-8-12 1-13q7 1 1 9M114 27q8 1 5 8q-4 4-7 0'/><circle cx='95' cy='28' r='1.5' style='fill:var(--ink)'/><circle cx='105' cy='28' r='1.5' style='fill:var(--ink)'/><path class='sk' d='M94 35Q100 41 106 35'/><circle class='sk hd' cx='160' cy='30' r='15'/><path class='sk' d='M148 24q2-13 18-10q8 2 7 10'/><circle cx='155' cy='28' r='1.5' style='fill:var(--ink)'/><circle cx='165' cy='28' r='1.5' style='fill:var(--ink)'/><path class='sk' d='M154 35Q160 41 166 35'/><circle class='sk hd' cx='220' cy='30' r='15'/><path class='sk' d='M212 17l-5-7M217 15l-2-8M223 15l2-8M228 17l5-7M208 21l-7-4M232 21l7-4'/><circle cx='215' cy='28' r='1.5' style='fill:var(--ink)'/><circle cx='225' cy='28' r='1.5' style='fill:var(--ink)'/><path class='sk' d='M214 35Q220 41 226 35'/></svg>
   <p style="max-width:56ch;margin:0;color:var(--muted)">A squad of friends running a small food business together, for happy customers and satisfied appetites.</p>
   </div>
 </div></section>
@@ -168,8 +205,8 @@ footer{background:var(--brand);color:var(--on-brand);text-align:center;padding:2
 <footer>&copy; 2026 Hungry Hunter, presented by SquadVerse</footer>
 
 <button type="button" class="cbar" id="cb" hidden><span id="cbN"></span><span><b id="cbT"></b> &nbsp;View order</span></button>
-<div class="modal" id="m1" hidden role="dialog" aria-modal="true" aria-labelledby="m1t"><div class="mb"><h3 id="m1t">Your order</h3><div id="bill"></div><div class="tl"><span>Total</span><b id="tot"></b></div>
-<label class="nl" for="nm">Your cute name</label><input class="ni" id="nm" type="text" maxlength="30" autocomplete="name" placeholder="Type your name"><div class="nm-err" id="nme" aria-live="polite"></div><div class="mrow"><button type="button" class="ghost" data-close="m1">Keep ordering</button><button type="button" class="btn" id="fin">Final order</button></div></div></div>
+<div class="modal" id="m1" hidden role="dialog" aria-modal="true" aria-labelledby="m1t"><div class="mb"><div class="mh"><h3 id="m1t">Your order</h3><button type="button" class="clr" id="clr">Empty cart</button></div><div id="bill"></div><div class="tl"><span>Total</span><b id="tot"></b></div>
+<label class="nl" for="nm">Your cute name</label><input class="ni" id="nm" type="text" maxlength="30" autocomplete="name" placeholder="Type your name"><div class="nm-err" id="nme" aria-live="polite"></div><div class="mrow"><button type="button" class="ghost" data-close="m1">Keep ordering</button><button type="button" class="btn" id="fin">Place order</button></div></div></div>
 <div class="modal top" id="m2" hidden role="dialog" aria-modal="true" aria-labelledby="m2t"><div class="mb"><h3 id="m2t"></h3><div class="mrow"><button type="button" class="btn" data-close="m2">OK</button></div></div></div>
 
 <script>
@@ -206,12 +243,31 @@ function show(cat){
 cats.forEach(function(c){var b=document.createElement("button");b.textContent=c;b.onclick=function(){show(c)};tabs.appendChild(b)});
 var io="IntersectionObserver" in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.intersectionRatio>=.15)e.target.classList.add("in");else if(!e.isIntersecting)e.target.classList.remove("in")})},{threshold:[0,.15]}):null;
 function watch(el){if(io)io.observe(el);else el.classList.add("in")}
-var root=document.documentElement,bar=document.getElementById("bar"),prog=document.getElementById("prog"),hero=document.querySelector(".hero"),tick=false;
-function onScroll(){var y=window.scrollY||0,h=root.scrollHeight-window.innerHeight;root.style.setProperty("--sy",y);prog.style.transform="scaleX("+(h>0?Math.min(y/h,1):0)+")";bar.classList.toggle("show",y>hero.offsetHeight-120);tick=false}
+var root=document.documentElement,bar=document.getElementById("bar"),prog=document.getElementById("prog"),hero=document.querySelector(".hero"),pin=document.getElementById("pin"),brand=document.querySelector("nav .brand"),sq=document.getElementById("squad"),sqRow=document.getElementById("squadrow"),sqP=document.querySelector("#about p"),S=300,bx=0,by=0,bw=1,bh=1,K=1,reduce=!!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches),lockup=document.querySelector(".hero .lockup"),byEl=document.querySelector(".hero .by"),G=[],tick=false;
+function measure(){
+ var vw=hero.clientWidth,vh=window.innerHeight,h=hero.getBoundingClientRect(),tot=0,top;
+ G=[[brand,.9,820],[lockup,.9,760],[byEl,.7,480]].map(function(c){var el=c[0];el.style.transform="none";var a=el.getBoundingClientRect(),o={el:el,x:a.left-h.left,y:a.top-h.top,w:a.width,h:a.height};o.K=reduce?1:Math.max(1,Math.min(vw*c[1],c[2])/o.w);tot+=o.h*o.K;return o});
+ tot+=24*(G.length-1);top=vh/2-tot/2;
+ G.forEach(function(o){o.cy0=top+o.h*o.K/2;top+=o.h*o.K+24});
+ S=reduce?0:Math.round(Math.min(340,vh*.5));
+ pin.style.height=S?(hero.offsetHeight+S)+"px":"auto";
+}
+function onScroll(){
+ var y=window.scrollY||0,vw=hero.clientWidth,vh=window.innerHeight,h=root.scrollHeight-vh;
+ var p=S?Math.min(1,y/S):1,e=p*p*(3-2*p);
+ G.forEach(function(o){var s=1+(1-e)*(o.K-1),cx=o.x+o.w/2+(1-e)*(vw/2-o.x-o.w/2),cy=o.y+o.h/2+(1-e)*(o.cy0-o.y-o.h/2);o.el.style.transform="translate("+(cx-o.w*s/2-o.x)+"px,"+(cy-o.h*s/2-o.y)+"px) scale("+s+")"});
+ root.style.setProperty("--sy",y);
+ root.style.setProperty("--c",Math.min(1,Math.max(0,(p-.5)/.5)));
+ prog.style.transform="scaleX("+(h>0?Math.min(y/h,1):0)+")";
+ bar.classList.toggle("show",y>pin.offsetHeight-120);
+ if(!reduce){var r=sqRow.getBoundingClientRect(),t=Math.min(1,Math.max(0,(r.top+r.height/2-vh*.5)/(vh*.35))),sm=Math.max(1,Math.min(1.6,(vw-40)/sq.offsetWidth));sq.style.transform="scale("+(1+t*(sm-1))+")";sqP.style.setProperty("--to",1-Math.min(1,t*1.4))}
+ tick=false;
+}
 window.addEventListener("scroll",function(){if(!tick){tick=true;requestAnimationFrame(onScroll)}},{passive:true});
-onScroll();
+measure();onScroll();
+window.addEventListener("resize",function(){measure();onScroll()});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){measure();onScroll()});
 document.querySelectorAll("h2,.info>div,.socs a,#about p,.tabs").forEach(function(el){el.classList.add("rv");var p=el.parentNode;if(p.classList.contains("socs")||p.classList.contains("info"))el.style.setProperty("--d",(Array.prototype.indexOf.call(p.children,el)*.12)+"s");watch(el)});
-watch(document.querySelector(".hop"));
 items.forEach(function(it,n){it.id=n});
 var cart={},cb=document.getElementById("cb"),cbN=document.getElementById("cbN"),cbT=document.getElementById("cbT"),m1=document.getElementById("m1"),m2=document.getElementById("m2"),bill=document.getElementById("bill"),tot=document.getElementById("tot");
 function parse(s){var m=s.match(/^(.*?)\s*&#8377;(\d+)$/);return{l:m[1],a:+m[2]}}
@@ -223,7 +279,7 @@ function paint(){
  if(!m1.hidden)drawBill();
  document.querySelectorAll(".qc").forEach(function(el){var q=cart[el.dataset.k]||0;el.innerHTML=q?'<button type="button" data-a="-" aria-label="Remove one">&minus;</button><span>'+q+'</span><button type="button" data-a="+" aria-label="Add one">+</button>':'<button type="button" class="add" data-a="+">Add</button>'});
  var n=0,t=0;for(var k in cart){var q=cart[k];if(q>0){n+=q;t+=q*line(k).amt}}
- cb.hidden=!n;cbN.textContent=n+(n===1?" item":" items");cbT.innerHTML="&#8377;"+t;
+ cb.hidden=!n;document.body.classList.toggle("hascart",n>0);cbN.textContent=n+(n===1?" item":" items");cbT.innerHTML="&#8377;"+t;
  if(!n&&!m1.hidden)closeM(m1);
 }
 document.addEventListener("click",function(e){
@@ -232,6 +288,7 @@ document.addEventListener("click",function(e){
  var c=e.target.closest("[data-close]");
  if(c){closeM(document.getElementById(c.dataset.close));return}
  if(e.target.classList.contains("modal")){closeM(e.target);return}
+ if(e.target.closest("#clr")){cart={};paint();return}
  if(e.target.closest("#cb")){m1.hidden=false;document.body.classList.add("lock");paint();return}
  if(e.target.closest("#fin")){var nm=document.getElementById("nm"),v=nm.value.trim();if(!v){nm.classList.add("err");document.getElementById("nme").textContent="Please tell us your cute name first";nm.focus();return}nm.classList.remove("err");document.getElementById("nme").textContent="";document.getElementById("m2t").textContent="Oo "+v+", memu inka store open cheyyaledu";m2.hidden=false;m2.querySelector("button").focus()}
 });
